@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Idea to Solution | Ascent Intake and Approvals</title>
 <meta name="description" content="One intake path for every idea: simple ideas fast-track, data-impacting ideas get the right review.">
 <link rel="canonical" href="https://copilotascent.ai/how-it-works/idea-to-solution.html">
@@ -25,14 +25,12 @@
   --radius:6px; --font:"Montserrat","Calibri","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --max:1100px;
 }
+/* Always use the Ascent light brand colors and full-color logo, even when a phone or computer is in dark mode */
+:root{color-scheme:light}
 @media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1E1E1E; --bg-alt:#262626; --surface:#2C2C2C; --text:#FFFFFF; --heading:#FFFFFF; --muted:#CCCCCC;
-    --line:#3A3A3A; --faq:#2F3A48; --chip:#3A2418; --tint:#2F3A48; --orange-ink:#E8875C;
-    --hero-a:#3A2418; --hero-b:#1E1E1E; --hero-c:#1C3048; --shadow:0 1px 3px rgba(0,0,0,.5); --shadow-pop:0 12px 28px rgba(0,0,0,.5);
-  }
-  .logo-color{display:none !important}
-  .logo-white{display:inline-block !important}
+  :root{color-scheme:light}
+  .logo-color{display:inline-block}
+  .logo-white{display:none}
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -110,14 +108,20 @@ p{margin:0 0 1em}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--orange-ink)}
 .crumbs [aria-current]{color:var(--heading);font-weight:600}
-.mountain{inline-size:100%;block-size:auto}
-.m-back{fill:var(--tint)}
-.m-front{fill:var(--navy)}
-.m-path{fill:none;stroke:var(--orange);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round}
-.m-dot{fill:var(--orange);stroke:#FFFFFF;stroke-width:4}
-.m-flag{fill:var(--orange);stroke:var(--orange);stroke-width:3}
-.m-label{font:700 15px var(--font);fill:var(--heading)}
-.m-sub{font:500 12px var(--font);fill:var(--muted)}
+.mountain{inline-size:100%;block-size:auto;overflow:visible}
+.m-ridge{fill:none;stroke:var(--navy);stroke-linejoin:round;stroke-linecap:round}
+.m-ridge.r1{stroke-width:2.2;opacity:.9}
+.m-ridge.r2{stroke-width:1.5;opacity:.4}
+.m-ridge.r3{stroke-width:1.2;opacity:.2}
+.m-base{stroke:var(--navy);stroke-width:1;opacity:.25}
+.m-sun{fill:none;stroke:var(--orange);stroke-width:1.5;opacity:.45}
+.m-climb{fill:none;stroke:var(--orange);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;animation:m-draw 2.4s ease-out both}
+.m-halo{fill:var(--orange);opacity:.15}
+.m-pt{fill:#FFFFFF;stroke:var(--orange);stroke-width:2.5}
+.m-peak{fill:var(--orange)}
+.m-label{font:600 11px var(--font);letter-spacing:.18em;fill:var(--navy);opacity:.75}
+@keyframes m-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.m-climb{animation:none}}
 
 /* section sub-nav */
 .subnav{background:var(--surface);border-block-end:1px solid var(--line)}
@@ -282,7 +286,7 @@ details p{padding-block-end:16px;margin:0}
 .site-footer div>a:hover{color:var(--orange-ink)}
 .f-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-block-start:36px;padding-block-start:20px;border-block-start:1px solid var(--line);color:var(--muted);font-size:.82rem}
 .f-bottom a{color:var(--muted)}
-.powered{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.72rem;color:var(--muted)}
+.powered{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:.72rem;color:var(--muted)}
 .powered .rh{block-size:14px;inline-size:auto;opacity:.85}
 .rh.logo-white{display:none}
 .tm{font-size:.72rem;color:var(--muted);margin-block-start:14px}
